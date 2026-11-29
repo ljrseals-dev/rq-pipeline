@@ -1,0 +1,9 @@
+{
+  "run": false,
+  "reason": "sandbox has no GPU, 2 CPUs, 7 GB RAM; HF weights not downloaded; BitNet needs a pinned transformers commit or bitnet.cpp",
+  "needs": [
+    "user hardware (GPU/VRAM or CPU RAM)",
+    "download BitNet + Qwen weights",
+    "pinned transformers commit"
+  ]
+}

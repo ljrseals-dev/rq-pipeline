@@ -1,0 +1,35 @@
+{
+  "realm-quant": {
+    "licence": "MIT",
+    "verified_from": "vendor/realm-quant/LICENSE (1078 bytes)",
+    "text": "MIT License\n\nCopyright (c) 2026 Lewis James Seals Jr.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+  },
+  "LLMLingua (repo and pip package 0.2.2)": {
+    "licence": "MIT",
+    "verified_from": "package METADATA 'License: MIT License'; GitHub README shows MIT"
+  },
+  "microsoft/llmlingua-2-xlm-roberta-large-meetingbank": {
+    "licence": "MIT",
+    "verified_from": "Hugging Face model page"
+  },
+  "microsoft/llmlingua-2-bert-base-multilingual-cased-meetingbank": {
+    "licence": "apache-2.0",
+    "verified_from": "Hugging Face model page"
+  },
+  "microsoft/bitnet-b1.58-2B-4T": {
+    "licence": "MIT (weights and code)",
+    "verified_from": "Hugging Face model page"
+  },
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+    "licence": "apache-2.0",
+    "verified_from": "Hugging Face model page"
+  },
+  "brute-genius (redesigned-fiesta)": {
+    "licence": "NOT READ",
+    "verified_from": null
+  },
+  "vLLM": "not used in this plan",
+  "EntQuant": "dropped from the plan",
+  "all_mit_compatible_so_far": true,
+  "note": "Brute Genius licence still unverified; irrelevant while a plain loop is used"
+}

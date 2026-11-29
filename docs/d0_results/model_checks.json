@@ -1,0 +1,32 @@
+{
+  "microsoft/bitnet-b1.58-2B-4T": {
+    "exists": true,
+    "variants": [
+      "microsoft/bitnet-b1.58-2B-4T (packed)",
+      "-bf16 (master)",
+      "-gguf (bitnet.cpp)"
+    ],
+    "transformers": "model card pins a specific transformers git commit (096f25ae1f501a084d8ff2dcaf25fbc2bd60eba4); standard path gives no speed/energy gain",
+    "tokenizer": "LLaMA 3 (paper)",
+    "params": "~2B per card; HF metadata shows 0.8B (unexplained)"
+  },
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+    "exists": true,
+    "params": "1.54B total, 1.31B non-embedding",
+    "transformers": ">=4.37.0"
+  },
+  "microsoft/llmlingua-2-xlm-roberta-large-meetingbank": {
+    "exists": true,
+    "weights_on_disk_gb": 2.24,
+    "main_total_gb": 2.25
+  },
+  "microsoft/llmlingua-2-bert-base-multilingual-cased-meetingbank": {
+    "exists": true,
+    "weights_on_disk_gb": 0.709,
+    "commit": "5f0c827",
+    "total_gb": 0.713
+  },
+  "llmlingua_api_verified": "pip llmlingua==0.2.2 source: compress_prompt_llmlingua2(..., force_tokens, force_reserve_digit, drop_consecutive) exists; force_tokens length asserted <= max_force_token",
+  "overhead_ratio_xlmr_over_bert": 3.16,
+  "note": "sizes are from Hugging Face file listings, not downloaded here"
+}

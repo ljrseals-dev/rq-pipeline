@@ -1,8 +1,9 @@
 """LLMLingua-2 wrapper for few-shot GSM8K prompts.
 
 Only the demonstrations are compressed; the test question is appended verbatim.
-llmlingua is imported lazily. The exact method/kwargs below follow my recollection of
-the upstream API and MUST be re-checked against the installed package in D0.
+llmlingua is imported lazily. Method and kwargs (compress_prompt_llmlingua2, force_tokens,
+force_reserve_digit, drop_consecutive) verified against the llmlingua 0.2.2 source in D0
+(docs/d0_results/model_checks.json). Not yet executed: the package was not installed here.
 """
 from __future__ import annotations
 

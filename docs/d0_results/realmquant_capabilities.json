@@ -1,0 +1,42 @@
+{
+  "repo": "https://github.com/ljrseals-dev/realm-quant",
+  "commit": "05b0db3f28c948e729b9b9586f417cac6537220b",
+  "what_it_is": "ONNX workbench for the DAC 24 kHz audio codec; includes an ONNX weight quantizer (fp16 / dynamic int8 / ternary)",
+  "entry_point": {
+    "cli": "realm-quant quantize --mode {fp16,int8,ternary} [--threshold-ratio R]",
+    "python": "realm_quant.quantization.ternary_quantize_model(model_path, output_path, threshold_ratio=0.7)",
+    "file": "src/realm_quant/quantization.py:108"
+  },
+  "ternary_rule": {
+    "scale_axis": "output channel inferred from consuming ONNX op (Conv axis 0, ConvTranspose axis 1, MatMul -1, Gemm -2/-1); default 0",
+    "threshold": "per-channel mean(|w|) * threshold_ratio (default 0.7, allowed 0..2)",
+    "active": "|w| >= threshold and |w| > 0",
+    "scale": "mean(|w|) over active weights, per channel, float32",
+    "symbols": {
+      "0": "zero",
+      "1": "positive",
+      "2": "negative",
+      "3": "reserved"
+    },
+    "source": "quantization.py:45-78"
+  },
+  "storage": {
+    "packing": "four 2-bit symbols per byte, least-significant pair first (pack_2bit, quantization.py:17)",
+    "sidecar": "<out>.ternary.npz (np.savez_compressed) + <out>.ternary.json manifest",
+    "executable_onnx": "contains DEQUANTIZED FLOAT weights, so the .onnx file is NOT smaller; compressed size = sidecar + untouched tensors",
+    "native_ternary_arithmetic": false,
+    "entropy_coding": "none beyond npz zlib"
+  },
+  "data_free": true,
+  "calibration_needed": false,
+  "eligible_tensors": "floating point, rank >= 2, size >= 16 (this INCLUDES embeddings and lm_head if they are rank-2 initializers)",
+  "supported_models": "ONNX graphs only. Verified use case: DAC audio codec. No evidence of LLM support; an LLM would need an ONNX export first.",
+  "dependencies": [
+    "numpy>=1.24",
+    "onnx>=1.15",
+    "onnxruntime>=1.17"
+  ],
+  "python": ">=3.10",
+  "tests": "tests/test_quantization.py: 5 passed locally with PYTHONPATH=src (numpy only)",
+  "symbol_encoding_differs_from_this_repo": "this repo's ternary_codec stores trits+1 (0=-1,1=0,2=+1); Realm-Quant uses 0=zero,1=+,2=-"
+}

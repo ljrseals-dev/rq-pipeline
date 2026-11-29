@@ -1,0 +1,10 @@
+{
+  "status": "NOT CONNECTED in this session",
+  "checked": [
+    "tool search for brute_genius / xpu_probe: no match",
+    "MCP registry search: no match"
+  ],
+  "caps_verified": false,
+  "node_meaning_verified": false,
+  "decision": "plan uses a plain Python loop (12-14 points); Brute Genius not needed"
+}

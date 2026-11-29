@@ -1,0 +1,79 @@
+{
+  "note": "synthetic tensors only; not LLM accuracy",
+  "shape": [
+    1024,
+    1024
+  ],
+  "rows": [
+    {
+      "data": "gaussian",
+      "method": "realm_quant thr=0.5",
+      "rel_err": 0.46117347478866577,
+      "nonzero_fraction": 0.690185546875,
+      "bits_per_weight": 2.03125
+    },
+    {
+      "data": "gaussian",
+      "method": "realm_quant thr=0.7",
+      "rel_err": 0.4373844265937805,
+      "nonzero_fraction": 0.5769243240356445,
+      "bits_per_weight": 2.03125
+    },
+    {
+      "data": "gaussian",
+      "method": "realm_quant thr=1.0",
+      "rel_err": 0.45529741048812866,
+      "nonzero_fraction": 0.4253225326538086,
+      "bits_per_weight": 2.03125
+    },
+    {
+      "data": "gaussian",
+      "method": "absmean block256 (2bit)",
+      "rel_err": 0.5120769143104553,
+      "nonzero_fraction": 0.6906948089599609,
+      "bits_per_weight": 2.0625
+    },
+    {
+      "data": "gaussian",
+      "method": "absmean block256 (base3)",
+      "rel_err": 0.5120769143104553,
+      "nonzero_fraction": 0.6906948089599609,
+      "bits_per_weight": 1.662506103515625
+    },
+    {
+      "data": "student_t_df3",
+      "method": "realm_quant thr=0.5",
+      "rel_err": 0.6821926832199097,
+      "nonzero_fraction": 0.6193532943725586,
+      "bits_per_weight": 2.03125
+    },
+    {
+      "data": "student_t_df3",
+      "method": "realm_quant thr=0.7",
+      "rel_err": 0.6605671644210815,
+      "nonzero_fraction": 0.49664783477783203,
+      "bits_per_weight": 2.03125
+    },
+    {
+      "data": "student_t_df3",
+      "method": "realm_quant thr=1.0",
+      "rel_err": 0.6473316550254822,
+      "nonzero_fraction": 0.3507652282714844,
+      "bits_per_weight": 2.03125
+    },
+    {
+      "data": "student_t_df3",
+      "method": "absmean block256 (2bit)",
+      "rel_err": 0.7194037437438965,
+      "nonzero_fraction": 0.6203489303588867,
+      "bits_per_weight": 2.0625
+    },
+    {
+      "data": "student_t_df3",
+      "method": "absmean block256 (base3)",
+      "rel_err": 0.7194037437438965,
+      "nonzero_fraction": 0.6203489303588867,
+      "bits_per_weight": 1.662506103515625
+    }
+  ]
+}

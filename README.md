@@ -18,10 +18,13 @@ pytest -q          # synthetic-data tests only
 | Reference ternary codec (quantize, pack, save, inflate) | `pipeline/ternary_codec.py` | Done, tested on synthetic data; NOT Realm-Quant's format |
 | Ternary histogram (D0.3) + reference packing sizes | `pipeline/ternary_histogram.py` | Done, tested; needs real tensors |
 | Quantize wrapper (D3) | `pipeline/quantize.py` | Caching/size/hash done; backend raises `BlockedError` until Realm-Quant's API is read (D0.2) |
-| LLMLingua-2 wrapper | `pipeline/prompt_compress.py` | Written from memory of the upstream API; unverified, untested |
+| LLMLingua-2 wrapper | `pipeline/prompt_compress.py` | API checked against llmlingua 0.2.2 source; not yet executed |
 | GSM8K scoring | `pipeline/evalutil.py` | Done, tested |
 | Search driver (D6) | `pipeline/run_search.py` | Expansion, ranking, Pareto, dry-run done; Brute Genius client raises `BlockedError` until D0.1 |
 | Search space | `space.template.json` | Placeholder axis; fill from D0.2 |
+
+## D0 evidence
+`docs/d0_results/` holds the D0 outputs (Realm-Quant capabilities, licences, model checks, synthetic quantizer A/B) and `BLOCKERS.md` lists what is still open. Realm-Quant (https://github.com/ljrseals-dev/realm-quant, MIT) is an ONNX workbench with a ternary quantizer; it is not an LLM library.
 
 ## Not built yet
 `baseline.py`, `bench_tps.py`, `setup.sh`, and the D0 verification scripts. They need hardware details and the D0 findings (Realm-Quant API, Brute Genius MCP transport).
