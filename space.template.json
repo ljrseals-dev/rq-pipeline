@@ -1,0 +1,8 @@
+{
+  "realmquant_PARAM_1": ["<fill from results/realmquant_capabilities.json>"],
+  "llmlingua_rate": [0.33, 0.5, 0.7],
+  "llmlingua_model": [
+    "microsoft/llmlingua-2-bert-base-multilingual-cased-meetingbank",
+    "microsoft/llmlingua-2-xlm-roberta-large-meetingbank"
+  ]
+}
