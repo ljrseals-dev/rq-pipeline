@@ -23,6 +23,9 @@ pytest -q          # synthetic-data tests only
 | Search driver (D6) | `pipeline/run_search.py` | Expansion, ranking, Pareto, dry-run done; Brute Genius client raises `BlockedError` until D0.1 |
 | Search space | `space.template.json` | Placeholder axis; fill from D0.2 |
 
+## bitnet/ (v0.1.0-draft)
+The BitNet b1.58 2B4T vs Qwen2.5-1.5B-Instruct pipeline (`bitnet/MASTER_PROMPT_v5.md`, run order in `bitnet/README_RUN_ORDER.md`). Scripts are flat inside that folder; run them from there. `ci_smoke.py` passes on fake data. Nothing has run against a real model, and `d0_check.py` could not reach Hugging Face from the authoring sandbox.
+
 ## D0 evidence
 `docs/d0_results/` holds the D0 outputs (Realm-Quant capabilities, licences, model checks, synthetic quantizer A/B) and `BLOCKERS.md` lists what is still open. Realm-Quant (https://github.com/ljrseals-dev/realm-quant, MIT) is an ONNX workbench with a ternary quantizer; it is not an LLM library.
 

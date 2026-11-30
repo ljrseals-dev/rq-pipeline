@@ -30,5 +30,5 @@ Source: Spectra 1.1, https://arxiv.org/html/2506.23025v1
 Use in D0.3: compare Realm-Quant's measured on-disk bits/weight to these reference points (`pipeline/ternary_histogram.reference_bits`) to identify its packing and its scale overhead. Embeddings, lm_head and norms are often left in higher precision, which raises whole-checkpoint bits/weight above these figures.
 
 ## 4. Measurement caution for this pipeline
-- GSM8K n=200 gives a standard error up to ~3.5 points (sqrt(0.25/200)). Differences smaller than ~7 points between grid points are not distinguishable. Report this in D7.
+- GSM8K n=200 has a standard error up to ~3.5 points. Differences between two grid points under ~10 points are not distinguishable (2 x the standard error of a difference between two independent 200-question accuracies; ~7 points is only 2 x the error of a single accuracy). Both runs use the same 200 questions, so a paired test (McNemar on the per_sample records) can be tighter and should be preferred.
 - The ratio score divides accuracy by size; if accuracy collapses toward zero the ratio is dominated by noise. Require BF16 GSM8K to be well above noise before ranking anything.

@@ -1,0 +1,27 @@
+name: bitnet-smoke
+# Cheap checks only: compile scripts and run the pure-Python glue on FAKE data. No models, no HF network, no GPU.
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: bitnet
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy
+      - name: Bash syntax check
+        run: |
+          bash -n setup.sh
+          bash -n bench_bitnetcpp.sh
+          bash -n record_results.sh
+      - name: Smoke test (fake data, no models)
+        run: python ci_smoke.py

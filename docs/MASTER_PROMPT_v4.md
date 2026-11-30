@@ -38,7 +38,7 @@ Write the exact licence text of every upstream repo to `results/licences.json`. 
 ## Research-informed expectations (published work; see RESEARCH_NOTES.md; not results of this pipeline)
 - PT2-LLM (arXiv 2510.03267) reports that even a dedicated training-free post-training ternarizer drops LLaMA-2-7B from 61.85% to 43.33% average zero-shot accuracy, with a small WikiText2 calibration set. Expect a large GSM8K drop and possibly collapse; measure it.
 - Reference packings (Spectra 1.1, arXiv 2506.23025): base-3 = 1.6 bits/weight; 2-bit with a 2-byte fp16 scale per 256 weights = 2.0625 bits/weight; ideal = log2(3) = 1.585. In D0.3 compare Realm-Quant's measured bits/weight to these to identify its packing and scale overhead.
-- GSM8K n=200 has a standard error up to ~3.5 points. Do not rank grid points whose accuracy differs by less than ~7 points without saying so. Require BF16 GSM8K well above noise before ranking.
+- GSM8K n=200 has a standard error up to ~3.5 points. Differences between two grid points under ~10 points are not distinguishable (2 x the standard error of a difference between two independent 200-question accuracies; ~7 points is only 2 x the error of a single accuracy). Both runs use the same 200 questions, so a paired test (McNemar on the per_sample records) can be tighter and should be preferred.
 - Ternary-native models (BitNet b1.58) are trained as ternary. If post-training ternarization of the target model collapses at every point, STOP and ask the user about a ternary-native model; do not widen the grid.
 
 ## Unverified: MUST be tested, not assumed

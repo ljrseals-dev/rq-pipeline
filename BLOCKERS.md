@@ -9,3 +9,6 @@ Nothing below was worked around.
 5. **Realm-Quant would ternarize embeddings/lm_head** (any rank >= 2 float initializer). Likely hurts accuracy. Minimum change: add an exclusion list before arm C (this is a change to vendor code or a wrapper; not made).
 6. **Hugging Face token / gated access:** not needed for the chosen models (MIT/Apache). The Llama-2 question is dropped.
 7. **Max cost:** not answered. Plain loop on local hardware costs $0; confirm 0.
+
+8. **`bitnet/d0_check.py` records network blocks as "exists: false".** In a sandbox whose proxy blocked Hugging Face it wrote `"exists": false` for every repo (cause: ProxyError 403). Run it on your own machine; treat any `exists:false` with a ProxyError text as "not checked". Suggested fix: write `exists: null` and `error_kind: "network"` for connection errors. Not applied.
+9. **`bitnet/d0_check.py` chat-template check needs `transformers` installed** (it reported ModuleNotFoundError here). Run `setup.sh` first.
